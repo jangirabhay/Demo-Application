@@ -1,0 +1,8 @@
+{
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "types": ["jest"]
+  },
+  "include": ["**/*.ts", "**/*.tsx", "src/Screen/Home.tsx", "src/Component/PrintList.tsx", "src/Redux/Reducer/UserSlice.tsx", "src/Screen/Login.tsx", "src/Screen/Favorite.jsx", "src/Screen/Card.tsx", "src/Screen/AllStockList.tsx", "src/Redux/Store/store.tsx", "App.tsx"],
+  "exclude": ["**/node_modules", "**/Pods"]
+}
