@@ -1,97 +1,240 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📱 React Native Stock App
 
-# Getting Started
+A production-style **React Native mobile application (Android + iOS)** built using **TypeScript**, **Redux Toolkit**, and **React Navigation**.
+The app fetches real-time stock/crypto market data from a public API and demonstrates scalable architecture, state management, and performance optimization.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 🚀 Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 📌 Core Functionality
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+* ✅ Multi-screen app with proper navigation
+* ✅ Fetches large dataset from public API
+* ✅ Search functionality (real-time filtering)
+* ✅ Pagination-like behavior (Top list + full list screen)
+* ✅ Redux state management
+* ✅ Persistent storage (data restored after restart)
+* ✅ Handles loading & lifecycle states
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
+## 📱 Screens
+
+### 1. Login Screen
+
+* Collects user name & surname
+* Stores data in Redux
+
+### 2. Home Screen
+
+* Greets user using Redux state
+* Fetches stock data from API
+* Displays:
+
+  * 🔍 Search bar with suggestions
+  * 📊 Top 10 stock list
+* Navigation:
+
+  * ➡️ Card Screen (details)
+  * ➡️ All Stock List
+
+### 3. Card Screen
+
+* Displays detailed information of selected stock
+
+### 4. AllStockList Screen
+
+* Displays full dataset using `FlatList`
+
+---
+
+## 🌐 API Integration
+
+Data is fetched from:
+
+```
+https://api4.binance.com/api/v3/ticker/24hr
 ```
 
-## Step 2: Build and run your app
+### Data Includes:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+* Symbol
+* Price Change
+* Price Change %
+* High / Low Price
+* Weighted Average Price
 
-### Android
+---
 
-```sh
-# Using npm
-npm run android
+## 🧠 State Management (Redux)
 
-# OR using Yarn
-yarn android
+Implemented using **Redux Toolkit**:
+
+### User Slice
+
+* Stores:
+
+  * `name`
+  * `surname`
+  * `isLogin`
+
+### Actions:
+
+* `addName`
+* `addSurname`
+* `isLogin`
+
+---
+
+## 💾 Local Storage (Persistence)
+
+Using:
+
+* `redux-persist`
+* `@react-native-async-storage/async-storage`
+
+### Benefits:
+
+* Restores user data after app restart
+* Maintains login state
+
+---
+
+## 🔍 Search Functionality
+
+* Real-time filtering using `TextInput`
+* Matches stock symbols dynamically
+* Displays suggestion dropdown
+* Optimized using:
+
+  * `startsWith`
+  * limited results (top 50)
+
+---
+
+## 📜 List Rendering
+
+* Built using `FlatList`
+* Optimized for performance
+* Reusable component: `PrintList`
+
+### Features:
+
+* Efficient rendering
+* Navigation per item
+* Clean UI using core components only
+
+---
+
+## 🔄 Navigation
+
+Implemented using **React Navigation (Native Stack)**
+
+### Flow:
+
+```
+Login → Home → Card
+              → AllStockList
 ```
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## ⚙️ Tech Stack
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+* React Native CLI
+* TypeScript
+* Redux Toolkit
+* Redux Persist
+* React Navigation
+* AsyncStorage
 
-```sh
-bundle install
+---
+
+## 📦 Project Structure
+
+```
+src/
+ ├── Component/
+ │    └── PrintList.tsx
+ ├── Screen/
+ │    ├── Home.tsx
+ │    ├── Login.tsx
+ │    ├── Card.tsx
+ │    └── AllStockList.tsx
+ ├── Navigation/
+ │    └── StackNavigation.tsx
+ ├── Redux/
+ │    ├── Store.ts
+ │    └── Reducer/
+ │         └── UserSlice.ts
 ```
 
-Then, and every time you update your native dependencies, run:
+---
 
-```sh
-bundle exec pod install
+## ⚡ Performance Considerations
+
+* FlatList for large data rendering
+* Limited initial rendering (Top 10)
+* Lazy navigation to full list
+* Minimal re-renders using hooks
+* Async API handling with loading state
+
+---
+
+## 🔁 App Lifecycle Handling
+
+* API call on mount (`useEffect`)
+* Loading indicator during fetch
+* Persisted Redux state ensures:
+
+  * App restart recovery
+  * Background → foreground consistency
+
+---
+
+## 🛠️ Installation & Setup
+
+```bash
+# Install dependencies
+npm install
+
+# Run Android
+npx react-native run-android
+
+# Run iOS
+npx react-native run-ios
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
 
-```sh
-# Using npm
-npm run ios
+## 🎯 Key Highlights
 
-# OR using Yarn
-yarn ios
-```
+* Clean architecture
+* Reusable components
+* Production-ready patterns
+* No third-party UI libraries
+* Fully scalable structure
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 📌 Future Improvements
 
-## Step 3: Modify your app
+* Infinite scrolling instead of slicing
+* Better error handling & retry logic
+* Unit testing
+* Dark mode support
+* API caching
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 👨‍💻 Author
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+Developed as part of a technical assessment to demonstrate:
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+* App architecture
+* State management
+* Performance optimization
+* Production-ready coding practices
 
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
